@@ -1,0 +1,120 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a 'Control Room' aesthetic that feels like a hacker's terminal but with high-end Swiss design principles. No generic SaaS vibes.",
+    "principles": [
+      "Fusion: Terminal aesthetics x Swiss Grid",
+      "Emotion: Competence, Speed, Precision",
+      "Content: Data is the art. Charts are the heroes.",
+      "Contrast: High contrast neon against deep void backgrounds."
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "heading": "JetBrains Mono",
+      "body": "Manrope"
+    },
+    "weights": {
+      "heading": "700",
+      "body": "400/500"
+    },
+    "usage": {
+      "h1": "text-5xl md:text-7xl font-bold tracking-tighter font-mono uppercase",
+      "h2": "text-3xl md:text-4xl font-bold tracking-tight font-mono",
+      "h3": "text-xl font-semibold tracking-tight font-mono text-muted-foreground",
+      "body": "text-base leading-relaxed text-slate-300",
+      "label": "text-xs font-mono uppercase tracking-widest text-slate-500"
+    },
+    "import_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;500;700&display=swap"
+  },
+  "colors": {
+    "palette": {
+      "background": "#020617",
+      "foreground": "#f8fafc",
+      "card": "#0f172a",
+      "card_foreground": "#f8fafc",
+      "primary": "#22c55e",
+      "primary_foreground": "#020617",
+      "secondary": "#eab308",
+      "secondary_foreground": "#020617",
+      "destructive": "#ef4444",
+      "accent": "#0ea5e9",
+      "border": "#1e293b",
+      "input": "#1e293b",
+      "ring": "#22c55e"
+    },
+    "semantic": {
+      "easy": "#22c55e",
+      "medium": "#eab308",
+      "hard": "#ef4444",
+      "grid_line": "rgba(255,255,255,0.05)"
+    },
+    "gradients": {
+      "hero_glow": "radial-gradient(circle at center, rgba(34,197,94,0.15) 0%, rgba(2,6,23,0) 70%)",
+      "card_hover": "linear-gradient(180deg, rgba(30,41,59,0.5) 0%, rgba(15,23,42,0.5) 100%)"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8 md:gap-16",
+      "item_gap": "gap-4"
+    },
+    "grids": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "landing": "grid grid-cols-1 md:grid-cols-8 gap-8"
+    },
+    "containers": {
+      "main": "max-w-7xl mx-auto w-full",
+      "card": "rounded-xl border border-border bg-card/50 backdrop-blur-sm p-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 h-12 px-8 rounded-none font-mono uppercase tracking-wider text-sm border-b-2 border-primary-foreground/20",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 h-12 px-8 rounded-none font-mono uppercase tracking-wider text-sm"
+    },
+    "inputs": {
+      "default": "bg-background border-border focus:ring-primary font-mono h-12 rounded-none"
+    },
+    "cards": {
+      "stat_card": "relative overflow-hidden border border-border bg-card/40 p-6 hover:border-primary/50 transition-colors duration-300 group",
+      "chart_card": "p-6 border border-border bg-card/30 rounded-xl"
+    },
+    "visual_enhancers": {
+      "tracing_beam": "absolute inset-0 border-2 border-transparent group-hover:border-primary/20 pointer-events-none",
+      "scanline": "pointer-events-none fixed inset-0 z-50 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] bg-[length:100%_2px,3px_100%] opacity-20"
+    }
+  },
+  "images": {
+    "backgrounds": {
+      "landing_hero": {
+        "url": "https://images.unsplash.com/photo-1762279388956-1c098163a2a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3MjQyMTd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRpZ2l0YWwlMjBkYXRhJTIwZmxvdyUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc2NjYwOTQzMXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Abstract digital neon data flow",
+        "usage": "Hero section background with heavy overlay (opacity-20)"
+      }
+    }
+  },
+  "motion": {
+    "transitions": "transition-all duration-300 ease-out",
+    "hover_effects": "hover:-translate-y-1 hover:shadow-[0_0_20px_rgba(34,197,94,0.2)]",
+    "loading": "animate-pulse bg-muted"
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'recharts' for charts and 'lucide-react' for icons.",
+    "2. FONTS: Add the Google Fonts import to index.css immediately.",
+    "3. THEME: Force dark mode by adding 'dark' class to the html or body tag in index.html or App.js.",
+    "4. LAYOUT: Use the 'Control Room' grid for the dashboard. It should feel dense but organized.",
+    "5. CHARTS: Customize Recharts to match the 'semantic' colors (Green/Yellow/Red). Remove grid lines from charts for a cleaner look.",
+    "6. INPUT: The profile URL input should be the 'Hero' of the landing page. Make it big, mono-spaced, and central.",
+    "7. DETAILS: Add the 'scanline' effect (defined in visual_enhancers) as a fixed overlay on the entire app for that retro-terminal feel (optional, but recommended for E1 vibe).",
+    "8. DATA-TESTID: Ensure every interactive element has a data-testid attribute."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for backgrounds, use solid dark colors with subtle noise or texture.",
+    "Avoid 'Inter' for headings. Use JetBrains Mono.",
+    "Ensure all text has sufficient contrast against the dark background.",
+    "Use 'sonner' for toast notifications.",
+    "Create components in 'src/components/ui' if they don't exist, following the Shadcn pattern."
+  ]
+}
