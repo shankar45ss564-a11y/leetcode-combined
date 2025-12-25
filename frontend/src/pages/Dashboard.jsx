@@ -59,39 +59,15 @@ const Dashboard = ({ profileData, combinedStats }) => {
   const profile2 = profileData?.profile2;
   const combined = combinedStats?.combined;
 
-  // Difficulty chart data
-  const difficultyData = [
-    {
-      name: "Easy",
-      profile1: profile1.easy_solved,
-      profile2: profile2.easy_solved,
-      combined: combined.easy_solved,
-      fill: COLORS.easy,
-    },
-    {
-      name: "Medium",
-      profile1: profile1.medium_solved,
-      profile2: profile2.medium_solved,
-      combined: combined.medium_solved,
-      fill: COLORS.medium,
-    },
-    {
-      name: "Hard",
-      profile1: profile1.hard_solved,
-      profile2: profile2.hard_solved,
-      combined: combined.hard_solved,
-      fill: COLORS.hard,
-    },
-  ];
-
   // Category data for pie chart
   const categoryData = useMemo(() => {
+    if (!combined?.problems_by_category) return [];
     const categories = combined.problems_by_category || {};
     return Object.entries(categories)
       .map(([name, value]) => ({ name, value }))
       .sort((a, b) => b.value - a.value)
       .slice(0, 10);
-  }, [combined.problems_by_category]);
+  }, [combined?.problems_by_category]);
 
   const pieColors = [
     "#22c55e",
@@ -108,6 +84,7 @@ const Dashboard = ({ profileData, combinedStats }) => {
 
   // Submission calendar to monthly data
   const progressData = useMemo(() => {
+    if (!combined?.submission_calendar) return [];
     const calendar = combined.submission_calendar || {};
     const monthlyData = {};
 
@@ -127,13 +104,14 @@ const Dashboard = ({ profileData, combinedStats }) => {
       }))
       .sort((a, b) => new Date(a.month) - new Date(b.month))
       .slice(-12);
-  }, [combined.submission_calendar]);
+  }, [combined?.submission_calendar]);
 
   // Rating comparison data
-  const ratingComparison = combined.ratings_comparison || {};
+  const ratingComparison = combined?.ratings_comparison || {};
 
   // Contest history data
   const contestHistory = useMemo(() => {
+    if (!profile1 || !profile2) return [];
     const history1 = profile1.contest_ranking?.history || [];
     const history2 = profile2.contest_ranking?.history || [];
 
@@ -159,6 +137,44 @@ const Dashboard = ({ profileData, combinedStats }) => {
       cat.name.toLowerCase().includes(categoryFilter.toLowerCase())
     );
   }, [categoryData, categoryFilter]);
+
+  // Difficulty chart data
+  const difficultyData = useMemo(() => {
+    if (!profile1 || !profile2 || !combined) return [];
+    return [
+      {
+        name: "Easy",
+        profile1: profile1.easy_solved,
+        profile2: profile2.easy_solved,
+        combined: combined.easy_solved,
+        fill: COLORS.easy,
+      },
+      {
+        name: "Medium",
+        profile1: profile1.medium_solved,
+        profile2: profile2.medium_solved,
+        combined: combined.medium_solved,
+        fill: COLORS.medium,
+      },
+      {
+        name: "Hard",
+        profile1: profile1.hard_solved,
+        profile2: profile2.hard_solved,
+        combined: combined.hard_solved,
+        fill: COLORS.hard,
+      },
+    ];
+  }, [profile1, profile2, combined]);
+
+  useEffect(() => {
+    if (!profileData || !combinedStats) {
+      navigate("/");
+    }
+  }, [profileData, combinedStats, navigate]);
+
+  if (!profileData || !combinedStats) {
+    return null;
+  }
 
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
