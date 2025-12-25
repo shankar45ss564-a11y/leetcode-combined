@@ -357,17 +357,42 @@ async def fetch_leetcode_profile(username: str) -> ProfileData:
 
 
 def merge_stats(profile1: ProfileData, profile2: ProfileData) -> Dict[str, Any]:
-    """Merge statistics from two profiles, removing duplicates"""
+    """Merge statistics from two profiles, removing actual duplicates"""
     
-    # Combine unique solved problems
-    unique_solved = set(profile1.solved_problems) | set(profile2.solved_problems)
-    shared_problems = set(profile1.solved_problems) & set(profile2.solved_problems)
-    unique_to_1 = set(profile1.solved_problems) - set(profile2.solved_problems)
-    unique_to_2 = set(profile2.solved_problems) - set(profile1.solved_problems)
-
-    # For total counts, we need to estimate unique problems
-    # Since we only have recent 100 solved, we'll approximate
-    overlap_ratio = len(shared_problems) / max(len(profile1.solved_problems), 1) if profile1.solved_problems else 0
+    # Get sets of solved problems for accurate deduplication
+    problems_1 = set(profile1.solved_problems)
+    problems_2 = set(profile2.solved_problems)
+    
+    # Calculate actual overlap from fetched problems (up to 500 each)
+    shared_problems = problems_1 & problems_2
+    unique_to_1 = problems_1 - problems_2
+    unique_to_2 = problems_2 - problems_1
+    all_unique_problems = problems_1 | problems_2
+    
+    # Calculate overlap ratio based on actual fetched data
+    total_fetched = len(problems_1) + len(problems_2)
+    actual_duplicates = len(shared_problems)
+    
+    # Estimate overall overlap ratio
+    if total_fetched > 0:
+        # Use the observed overlap ratio to estimate total duplicates
+        overlap_ratio = actual_duplicates / min(len(problems_1), len(problems_2)) if min(len(problems_1), len(problems_2)) > 0 else 0
+    else:
+        overlap_ratio = 0
+    
+    # Calculate combined totals with duplicate removal
+    # Estimate duplicates by difficulty based on observed overlap ratio
+    estimated_easy_overlap = int(min(profile1.easy_solved, profile2.easy_solved) * overlap_ratio)
+    estimated_medium_overlap = int(min(profile1.medium_solved, profile2.medium_solved) * overlap_ratio)
+    estimated_hard_overlap = int(min(profile1.hard_solved, profile2.hard_solved) * overlap_ratio)
+    
+    combined_easy = profile1.easy_solved + profile2.easy_solved - estimated_easy_overlap
+    combined_medium = profile1.medium_solved + profile2.medium_solved - estimated_medium_overlap
+    combined_hard = profile1.hard_solved + profile2.hard_solved - estimated_hard_overlap
+    combined_total = combined_easy + combined_medium + combined_hard
+    
+    # Total duplicates removed
+    total_duplicates_removed = estimated_easy_overlap + estimated_medium_overlap + estimated_hard_overlap
     
     # Estimate total unique problems
     estimated_overlap_easy = int(min(profile1.easy_solved, profile2.easy_solved) * overlap_ratio)
