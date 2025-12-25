@@ -54,18 +54,10 @@ const Dashboard = ({ profileData, combinedStats }) => {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [timeRange, setTimeRange] = useState("all");
 
-  useEffect(() => {
-    if (!profileData || !combinedStats) {
-      navigate("/");
-    }
-  }, [profileData, combinedStats, navigate]);
-
-  if (!profileData || !combinedStats) {
-    return null;
-  }
-
-  const { profile1, profile2 } = profileData;
-  const { combined } = combinedStats;
+  // Move all data processing to avoid conditional hook calls
+  const profile1 = profileData?.profile1;
+  const profile2 = profileData?.profile2;
+  const combined = combinedStats?.combined;
 
   // Difficulty chart data
   const difficultyData = [
