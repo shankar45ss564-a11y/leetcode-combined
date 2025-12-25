@@ -436,7 +436,10 @@ def merge_stats(profile1: ProfileData, profile2: ProfileData) -> Dict[str, Any]:
             "shared_problems": len(shared_problems),
             "unique_to_profile1": len(unique_to_1),
             "unique_to_profile2": len(unique_to_2),
-            "estimated_overlap_ratio": round(overlap_ratio * 100, 1)
+            "duplicates_removed": total_duplicates_removed,
+            "estimated_overlap_ratio": round(overlap_ratio * 100, 1),
+            "raw_total": profile1.total_solved + profile2.total_solved,
+            "after_dedup": combined_total
         },
         "contest_comparison": list(all_contests.values())[:20],
         "ratings_comparison": {
