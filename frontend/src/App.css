@@ -1,34 +1,99 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
-}
-
-.App-header {
-    background-color: #0f0f10;
+/* App-specific styles */
+.app-container {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+    background-color: hsl(var(--background));
 }
 
-.App-link {
-    color: #61dafb;
+/* Hero section gradient */
+.hero-gradient {
+    background: radial-gradient(circle at center, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
+/* Logo text gradient */
+.logo-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Input wrapper style */
+.input-wrapper {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    transition: all 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+}
+
+/* Stats grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+/* Chart container */
+.chart-container {
+    background: hsl(var(--card) / 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+/* Difficulty badge colors */
+.badge-easy {
+    background: hsl(var(--lc-easy) / 0.15);
+    color: hsl(var(--lc-easy));
+    border: 1px solid hsl(var(--lc-easy) / 0.3);
+}
+
+.badge-medium {
+    background: hsl(var(--lc-medium) / 0.15);
+    color: hsl(var(--lc-medium));
+    border: 1px solid hsl(var(--lc-medium) / 0.3);
+}
+
+.badge-hard {
+    background: hsl(var(--lc-hard) / 0.15);
+    color: hsl(var(--lc-hard));
+    border: 1px solid hsl(var(--lc-hard) / 0.3);
+}
+
+/* Comparison card */
+.comparison-card {
+    background: linear-gradient(180deg, hsl(var(--card) / 0.6) 0%, hsl(var(--card) / 0.3) 100%);
+    border: 1px solid hsl(var(--border));
+    border-radius: 12px;
+}
+
+/* Filter button styles */
+.filter-btn {
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: hsl(var(--muted));
+}
+
+.filter-btn.active {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
-    to {
-        transform: rotate(360deg);
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
     }
 }
