@@ -393,18 +393,8 @@ def merge_stats(profile1: ProfileData, profile2: ProfileData) -> Dict[str, Any]:
     
     # Total duplicates removed
     total_duplicates_removed = estimated_easy_overlap + estimated_medium_overlap + estimated_hard_overlap
-    
-    # Estimate total unique problems
-    estimated_overlap_easy = int(min(profile1.easy_solved, profile2.easy_solved) * overlap_ratio)
-    estimated_overlap_medium = int(min(profile1.medium_solved, profile2.medium_solved) * overlap_ratio)
-    estimated_overlap_hard = int(min(profile1.hard_solved, profile2.hard_solved) * overlap_ratio)
-    
-    combined_easy = profile1.easy_solved + profile2.easy_solved - estimated_overlap_easy
-    combined_medium = profile1.medium_solved + profile2.medium_solved - estimated_overlap_medium
-    combined_hard = profile1.hard_solved + profile2.hard_solved - estimated_overlap_hard
-    combined_total = combined_easy + combined_medium + combined_hard
 
-    # Merge categories
+    # Merge categories with duplicate removal
     merged_categories = {}
     all_categories = set(profile1.problems_by_category.keys()) | set(profile2.problems_by_category.keys())
     for cat in all_categories:
