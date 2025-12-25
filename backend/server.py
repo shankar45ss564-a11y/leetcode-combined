@@ -310,10 +310,10 @@ async def fetch_leetcode_profile(username: str) -> ProfileData:
                                     "start_time": h.get("contest", {}).get("startTime", 0)
                                 })
 
-            # Fetch recent AC submissions
+            # Fetch recent AC submissions - get max 500 for better duplicate detection
             recent_response = await client.post(
                 LEETCODE_GRAPHQL_URL,
-                json={"query": recent_ac_query, "variables": {"username": username, "limit": 100}},
+                json={"query": solved_list_query, "variables": {"username": username}},
                 headers=headers
             )
             recent_data = recent_response.json()
@@ -326,11 +326,12 @@ async def fetch_leetcode_profile(username: str) -> ProfileData:
                     title_slug = sub.get("titleSlug", "")
                     if title_slug and title_slug not in solved_problems:
                         solved_problems.append(title_slug)
-                    recent_submissions.append({
-                        "title": sub.get("title", ""),
-                        "slug": title_slug,
-                        "timestamp": sub.get("timestamp", "")
-                    })
+                    if len(recent_submissions) < 100:  # Keep only 100 for display
+                        recent_submissions.append({
+                            "title": sub.get("title", ""),
+                            "slug": title_slug,
+                            "timestamp": sub.get("timestamp", "")
+                        })
 
             return ProfileData(
                 username=user["username"],
