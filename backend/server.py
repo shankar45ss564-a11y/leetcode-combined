@@ -162,6 +162,74 @@ async def fetch_leetcode_profile(username: str) -> ProfileData:
     }
     """
 
+    # Query to get ALL solved problems with difficulty
+    all_solved_query = """
+    query userProblemsSolved($username: String!) {
+        allQuestionsCount {
+            difficulty
+            count
+        }
+        matchedUser(username: $username) {
+            problemsSolvedBeatsStats {
+                difficulty
+                percentage
+            }
+            submitStatsGlobal {
+                acSubmissionNum {
+                    difficulty
+                    count
+                }
+            }
+        }
+        userProfileUserQuestionProgressV2(userSlug: $username) {
+            numAcceptedQuestions {
+                difficulty
+                count
+            }
+        }
+    }
+    """
+
+    # Query to get solved problem list by difficulty
+    solved_problems_query = """
+    query userSolvedProblems($username: String!, $first: Int!, $skip: Int!) {
+        matchedUser(username: $username) {
+            submitStats {
+                totalSubmissionNum {
+                    difficulty
+                    count
+                    submissions
+                }
+                acSubmissionNum {
+                    difficulty
+                    count
+                }
+            }
+        }
+        userProfileUserQuestionProgressV2(userSlug: $username) {
+            numAcceptedQuestions {
+                difficulty
+                count
+            }
+        }
+    }
+    """
+
+    # Query to get actual solved problem slugs using problemsetQuestionList
+    solved_list_query = """
+    query userAcSubmissions($username: String!) {
+        matchedUser(username: $username) {
+            username
+            submissionCalendar
+        }
+        recentAcSubmissionList(username: $username, limit: 500) {
+            titleSlug
+            timestamp
+            title
+        }
+    }
+    """
+
     async with httpx.AsyncClient(timeout=30.0) as client:
         try:
             # Fetch profile stats
